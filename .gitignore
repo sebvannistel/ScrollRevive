@@ -1,0 +1,58 @@
+# Build outputs and release artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+dist/
+TestResults/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.new.exe
+
+# IDE and editor state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Local runtime settings and logs
+mode.txt
+lock-ms.txt
+*.log
+*.tmp
+*.bak
+
+# Signing keys, certificates, and environment secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.snk
+*.key
+
+# Windows-generated files and machine-specific shortcuts
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# Private development-machine archives
+original/
+windows-startup/
+
+# Local pre-repository copies retained on the development machine.
+/WheelSentry.cs
+/WheelSentry.ico
+/WheelSentry.png
+/ScrollRevive.cs
+/ScrollRevive.ico
+/ScrollRevive.png
+/Install-Startup.ps1
+/Remove-Startup.ps1
+/Start WheelSentry.cmd
+/Start ScrollRevive.cmd

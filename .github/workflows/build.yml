@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build application and installer
+        shell: pwsh
+        run: ./build.ps1
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: ScrollRevive-windows
+          path: |
+            dist/ScrollReviveSetup.exe
+            dist/ScrollRevive-portable.zip
+            dist/SHA256SUMS.txt

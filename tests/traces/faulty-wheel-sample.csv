@@ -1,0 +1,30 @@
+# Anonymized excerpt recorded from a worn USB mouse through the live diagnostics window.
+# The original session used an 81 ms active lock. Events are ordered oldest to newest.
+gap_ms,delta,expected_blocked,note
+0,-120,false,scroll down
+16,360,true,false reverse tick
+8,-120,false,returns down and confirms bounce
+8,-120,false,scroll down
+8,-120,false,scroll down
+360,-120,false,scroll down after pause
+16,-120,false,scroll down
+8,-120,false,scroll down
+8,-120,false,scroll down
+8,-120,false,scroll down
+8,-120,false,scroll down
+328,120,false,intentional up reversal after pause
+16,120,false,scroll up
+8,120,false,scroll up
+24,120,false,scroll up
+8,120,false,scroll up
+16,120,false,scroll up
+392,120,false,scroll up after pause
+16,120,false,scroll up
+16,120,false,scroll up
+32,120,false,scroll up
+24,120,false,scroll up
+256,-120,false,intentional down reversal after pause
+8,-120,false,scroll down
+16,-120,false,scroll down
+8,120,true,false reverse tick
+8,-120,false,returns down and confirms bounce

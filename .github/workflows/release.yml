@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build release assets
+        shell: pwsh
+        run: ./build.ps1
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          body: |
+            ScrollRevive fixes the common worn-mouse symptom where scrolling in one direction occasionally jumps the other way. Its adaptive filter learns the timing of false reverse ticks automatically—no debounce values to guess.
+
+            **Recommended:** download `ScrollReviveSetup.exe`. It installs without administrator rights, can start automatically with Windows, and includes a normal uninstaller. Use `ScrollRevive-portable.zip` if you prefer a portable copy.
+
+            No AutoHotkey. No threshold guessing. No administrator rights. No telemetry.
+          files: |
+            dist/ScrollReviveSetup.exe
+            dist/ScrollRevive-portable.zip
+            dist/SHA256SUMS.txt
