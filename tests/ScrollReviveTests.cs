@@ -11,6 +11,8 @@ internal static class ScrollReviveTests
         Run("same-direction events pass immediately", SameDirectionPasses);
         Run("isolated reverse tick is confirmed as bounce", IsolatedBounceIsBlocked);
         Run("continued reverse input becomes intentional reversal", SustainedReversalPasses);
+        Run("rapid double-bounce chatter does not trigger sustained reversal", RapidBounceChatterIsBlocked);
+        Run("continued reversal after rapid chatter still passes", RapidChatterFollowedByIntentionalReversalPasses);
         Run("reverse input after a pause passes", SlowReversalPasses);
         Run("adaptive timing learns the 90th percentile plus margin", AdaptiveTimingLearns);
         Run("adaptive timing reaches both safety bounds", AdaptiveTimingUsesBounds);
@@ -51,6 +53,34 @@ internal static class ScrollReviveTests
         Assert(ScrollRevive.ProcessForTests(120, 140).Blocked, "reversal lead-in should be held");
         ScrollRevive.FilterTestResult result = ScrollRevive.ProcessForTests(120, 170);
         Assert(!result.Blocked, "continued reversal should pass");
+        Assert(result.SustainedReversals == 1, "sustained reversal should be counted");
+    }
+
+    private static void RapidBounceChatterIsBlocked()
+    {
+        ScrollRevive.ResetForTests(false, 250);
+        ScrollRevive.ProcessForTests(-120, 100);
+        Assert(ScrollRevive.ProcessForTests(120, 101).Blocked, "initial reverse bounce should be blocked");
+        ScrollRevive.FilterTestResult chatter = ScrollRevive.ProcessForTests(120, 103);
+        Assert(chatter.Blocked, "rapid double-bounce should remain blocked");
+        Assert(chatter.Outcome == "BLOCKED: rapid bounce chatter", "rapid chatter outcome should be explicit");
+        ScrollRevive.FilterTestResult recovery = ScrollRevive.ProcessForTests(-120, 114);
+        Assert(!recovery.Blocked, "return to the original direction should pass");
+        Assert(recovery.ConfirmedBounces == 1, "original reverse bounce should still be confirmed");
+        Assert(recovery.SustainedReversals == 0, "rapid chatter should not count as a sustained reversal");
+    }
+
+    private static void RapidChatterFollowedByIntentionalReversalPasses()
+    {
+        ScrollRevive.ResetForTests(false, 250);
+        ScrollRevive.ProcessForTests(-120, 100);
+        Assert(ScrollRevive.ProcessForTests(120, 110).Blocked, "reversal lead-in should be held");
+        ScrollRevive.FilterTestResult chatter = ScrollRevive.ProcessForTests(120, 112);
+        Assert(chatter.Blocked, "rapid chatter tick should be blocked");
+        Assert(chatter.Outcome == "BLOCKED: rapid bounce chatter", "rapid chatter outcome should be explicit");
+        ScrollRevive.FilterTestResult result = ScrollRevive.ProcessForTests(120, 125);
+        Assert(!result.Blocked, "continued reversal past chatter window should pass");
+        Assert(result.Outcome == "accepted: sustained reversal", "continued reversal outcome should be explicit");
         Assert(result.SustainedReversals == 1, "sustained reversal should be counted");
     }
 
