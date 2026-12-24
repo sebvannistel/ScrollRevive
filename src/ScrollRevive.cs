@@ -23,6 +23,7 @@ internal static class ScrollRevive
     private const int DefaultLockMilliseconds = 250;
     private const int MinimumAdaptiveMilliseconds = 60;
     private const int MaximumAdaptiveMilliseconds = 300;
+    private const int MinimumSustainedReversalGapMilliseconds = 10;
     private const int SustainedReversalGapMilliseconds = 150;
     private const int HistoryCapacity = 100;
     private const int BounceSampleCapacity = 32;
@@ -253,6 +254,14 @@ internal static class ScrollRevive
                     ClearPendingCandidate();
                     wheelEvent.Outcome = "accepted: reversal after pause";
                     AcceptDirection(direction, now);
+                }
+                else if (pendingOppositeEvent != null &&
+                         pendingOppositeDirection == direction &&
+                         now - pendingOppositeAt < MinimumSustainedReversalGapMilliseconds)
+                {
+                    wheelEvent.Outcome = "BLOCKED: rapid bounce chatter";
+                    totalBlocked++;
+                    block = true;
                 }
                 else if (pendingOppositeEvent != null &&
                          pendingOppositeDirection == direction &&
